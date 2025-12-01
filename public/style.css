@@ -1,0 +1,141 @@
+body {
+  background-color: #5c94fc; /* 马里奥天空蓝 */
+  font-family: 'Press Start 2P', cursive;
+  margin: 0;
+  padding: 20px;
+  color: #000;
+}
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.char-list {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.game-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  background: #fff;
+  padding: 10px;
+  border: 4px solid #000;
+}
+
+.gantt-board {
+  background: #000; /* 地下关卡风格背景 */
+  border: 4px solid #fff;
+  padding: 10px;
+  overflow-x: auto;
+  position: relative;
+}
+
+.timeline-header {
+  display: grid;
+  grid-template-columns: 150px repeat(14, 60px); /* 14 天周期 */
+  border-bottom: 2px solid #fff;
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.day-header {
+  text-align: center;
+  font-size: 10px;
+}
+
+.task-row {
+  display: grid;
+  grid-template-columns: 150px repeat(14, 60px);
+  margin-bottom: 10px;
+  align-items: center;
+  position: relative;
+  height: 50px;
+}
+
+.task-name {
+  color: #fff;
+  font-size: 10px;
+  background: #222;
+  padding: 5px;
+  border: 2px solid #fff;
+  z-index: 10;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+/* 甘特条，默认砖块纹理 */
+.task-bar {
+  height: 30px;
+  background-image: repeating-linear-gradient(
+    45deg,
+    #cc4444 0,
+    #cc4444 10px,
+    #ff6666 10px,
+    #ff6666 20px
+  );
+  border: 2px solid #fff;
+  box-shadow: 4px 4px 0px #000;
+  position: relative;
+  cursor: grab;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 8px;
+}
+
+/* 不同角色颜色 */
+.owner-mario {
+  background-color: #e70012;
+  background-image: none;
+  box-shadow: inset 2px 2px 0px #ffcccc;
+}
+.owner-luigi {
+  background-color: #03ac13;
+  background-image: none;
+  box-shadow: inset 2px 2px 0px #ccffcc;
+}
+.owner-peach {
+  background-color: #ff99cc;
+  background-image: none;
+}
+.owner-toad {
+  background-color: #205bf7;
+  background-image: none;
+}
+
+.controls {
+  margin-bottom: 10px;
+}
+
+.instruction {
+  font-size: 10px;
+  color: #fff;
+  margin-left: 10px;
+}
+
+.dragging {
+  opacity: 0.5;
+}
+
